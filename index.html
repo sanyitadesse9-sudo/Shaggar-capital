@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="om">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shaggar Number List</title>
+<style>
+body{font-family:Arial;background:#f1f4fa;text-align:center;padding:15px}
+h2{color:#174c9c}
+input{padding:12px;width:75%;border:1px solid #aaa;border-radius:8px}
+button{padding:12px;border:0;border-radius:8px;background:#174c9c;color:white}
+#numbers{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:20px}
+</style>
+</head>
+<body>
+<h2>Shaggar Number List</h2>
+<p>Lakkoofsota 1 hanga 3000</p>
+<input id="search" type="number" min="1" max="3000" placeholder="Lakkoofsa barbaadi">
+<button onclick="findNumber()">Barbaadi</button>
+<div id="numbers"></div>
+<p id="result"></p>
+<script>
+const area=document.getElementById("numbers");
+for(let i=1;i<=3000;i++){
+let b=document.createElement("button");
+b.textContent=i;
+b.onclick=()=>document.getElementById("result").textContent="Lakkoofsa: "+i;
+area.appendChild(b);
+}
+function findNumber(){
+let n=Number(document.getElementById("search").value);
+document.getElementById("result").textContent=
+Number.isInteger(n)&&n>=1&&n<=3000?"Lakkoofsa argame: "+n:"Lakkoofsa 1-3000 galchi.";
+}
+</script>
+</body>
+</html>
